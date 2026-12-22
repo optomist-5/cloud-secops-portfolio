@@ -1,0 +1,35 @@
+{
+  "policy": {
+    "description": "secopslab V10.5 14-day Wazuh alert retention policy for 1 TB NVMe hygiene",
+    "default_state": "hot",
+    "states": [
+      {
+        "name": "hot",
+        "actions": [],
+        "transitions": [
+          {
+            "state_name": "delete",
+            "conditions": {
+              "min_index_age": "14d"
+            }
+          }
+        ]
+      },
+      {
+        "name": "delete",
+        "actions": [
+          {
+            "delete": {}
+          }
+        ],
+        "transitions": []
+      }
+    ],
+    "ism_template": [
+      {
+        "index_patterns": ["wazuh-alerts-*", "wazuh-archives-*"],
+        "priority": 100
+      }
+    ]
+  }
+}

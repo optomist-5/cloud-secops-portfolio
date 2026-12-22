@@ -1,0 +1,22 @@
+title: Home Router Correlated WAN Firewall Drop or SSH Scan Burst
+id: 9b41a210-7c4d-4a20-8e1f-112027000003
+status: experimental
+description: Detects repeated WAN firewall drops or correlated router+XDR intrusion bursts forwarded over syslog.
+author: Cloud SecOps Lab SecOps
+date: 2026/12/21
+tags:
+  - attack.discovery
+  - attack.t1046
+logsource:
+  category: firewall
+  service: router_syslog
+detection:
+  selection:
+    rule_id:
+      - 'CORR-ROUTER-BURST'
+      - 'CORR-ROUTER-PLUS-XDR'
+      - 'ROUTER-FW-ALERT'
+  condition: selection
+falsepositives:
+  - Authorized external vulnerability scans
+level: medium

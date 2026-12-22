@@ -1,0 +1,71 @@
+{
+  "schema": "secopslab.utm.helpdesk_profiles.v1",
+  "host_arch": "arm64",
+  "default_state": "TURNED_DOWN",
+  "ram_guard_note": "Launching any VM auto-clamps local AI to range_triage (3B/4B) and unloads 7B+ GPU VRAM.",
+  "profiles": [
+    {
+      "profile_id": "win11-arm64-helpdesk",
+      "name": "Windows 11 ARM64",
+      "os_family": "windows",
+      "arch": "arm64",
+      "vcpus": 4,
+      "ram_mb": 6144,
+      "network_mode": "host_only_isolated",
+      "status": "TURNED_DOWN",
+      "focus": [
+        "Active Directory / RSAT",
+        "PowerShell",
+        "Event Viewer 4624/4625/4688/7045",
+        "Intune & Defender Triage"
+      ]
+    },
+    {
+      "profile_id": "ubuntu-2604-arm64-sysadmin",
+      "name": "Ubuntu 26.04 LTS",
+      "os_family": "linux",
+      "arch": "arm64",
+      "vcpus": 2,
+      "ram_mb": 3072,
+      "network_mode": "host_only_isolated",
+      "status": "TURNED_DOWN",
+      "focus": [
+        "systemd / journalctl",
+        "UFW & Netplan",
+        "SSH hardening",
+        "Help-Desk Linux Triage"
+      ]
+    },
+    {
+      "profile_id": "rocky-10-arm64-enterprise",
+      "name": "Rocky Linux 10",
+      "os_family": "linux",
+      "arch": "arm64",
+      "vcpus": 2,
+      "ram_mb": 3072,
+      "network_mode": "host_only_isolated",
+      "status": "TURNED_DOWN",
+      "focus": [
+        "SELinux enforcing",
+        "firewalld",
+        "DNF/RPM",
+        "Enterprise SysAdmin Labs"
+      ]
+    },
+    {
+      "profile_id": "kali-2026-3-arm64-purple",
+      "name": "Kali 2026.3",
+      "os_family": "linux",
+      "arch": "arm64",
+      "vcpus": 2,
+      "ram_mb": 4096,
+      "network_mode": "host_only_isolated",
+      "status": "TURNED_DOWN",
+      "focus": [
+        "Purple-Team Validation",
+        "Authorized Lab Enumeration",
+        "PCAP / Zeek / Suricata Telemetry"
+      ]
+    }
+  ]
+}

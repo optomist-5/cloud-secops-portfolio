@@ -1,0 +1,22 @@
+title: macOS Unauthorized LaunchAgent or LaunchDaemon Persistence Drift
+id: 9b41a210-7c4d-4a20-8e1f-112027000001
+status: experimental
+description: Detects newly created or modified macOS LaunchAgents/LaunchDaemons captured by osquery XDR baseline diffs (Wazuh 5.0 Sigma-native ready).
+author: Cloud SecOps Lab SecOps
+date: 2026/12/21
+tags:
+  - attack.persistence
+  - attack.t1543.001
+logsource:
+  product: macos
+  service: osquery_xdr
+detection:
+  selection:
+    rule_id: 'XDR-T1543.001-PERSIST'
+    severity:
+      - 'P1'
+      - 'P2'
+  condition: selection
+falsepositives:
+  - Legitimate Homebrew or signed vendor LaunchAgent installs
+level: high
